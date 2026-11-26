@@ -67,6 +67,8 @@ def main():
                 cache[cs] = any(cs <= s for s in sets)
                 if len(cache) > 2_000_000:
                     cache.clear()
+                    # Re-add current key since clear() removed it
+                    cache[cs] = any(cs <= s for s in sets)
             if cache[cs]:
                 dst.write(line + "\n")
                 kept += 1
