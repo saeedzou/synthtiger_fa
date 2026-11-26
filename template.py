@@ -47,7 +47,7 @@ class _TextLayer(layers.TextLayer):
         draw_y = max(0, -ascent - top)
 
         # Small extra padding above glyph top (inside internal image)
-        TOP_PAD = 10
+        TOP_PAD = 5
         draw_y += TOP_PAD
 
         # Image height must cover: draw_y (shift) + ascent + bottom (glyph bottom)

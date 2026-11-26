@@ -1,6 +1,6 @@
 # SynthTIGER config. Run synthtiger from this directory (paths are relative).
 rtl: true                 # true for Arabic-script / Hebrew; false for left-to-right
-padding: [0, 4]          # px of random margin around the text
+padding: [0, 1]          # px of random margin around the text
 min_contrast: 90          # min |foreground - background| gray difference
 effect_prob: 0.3          # chance of each blur/noise/jpeg/contrast/low-res effect
 p_elastic: 0.5            # chance of elastic distortion (requires opencv)
