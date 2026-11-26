@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from fontTools.ttLib import TTCollection, TTFont
+from tqdm import tqdm
 
 # Handled by the shaping engine, usually absent from the font's cmap
 # (ZWNJ/ZWJ matter for Persian, Urdu, Kurdish; LRM/RLM for mixed text).
@@ -38,12 +39,12 @@ def main():
     a = ap.parse_args()
 
     fonts = {}
-    for p in sorted(Path(a.font_dir).rglob("*")):
-        if p.suffix.lower() in (".ttf", ".otf"):
-            chars = font_chars(p)
-            if chars:
-                p.with_suffix(".txt").write_text("".join(sorted(chars)), encoding="utf-8")
-                fonts[p.name] = chars
+    font_paths = [p for p in sorted(Path(a.font_dir).rglob("*")) if p.suffix.lower() in (".ttf", ".otf")]
+    for p in tqdm(font_paths, desc="Processing fonts", unit="font"):
+        chars = font_chars(p)
+        if chars:
+            p.with_suffix(".txt").write_text("".join(sorted(chars)), encoding="utf-8")
+            fonts[p.name] = chars
     if not fonts:
         sys.exit(f"No usable .ttf/.otf in {a.font_dir}")
     print(f"{len(fonts)} fonts, charset files written next to them.")
@@ -59,7 +60,7 @@ def main():
     missing = {}
     cache = {}
     with open(corpus, encoding="utf-8") as src, open(out, "w", encoding="utf-8") as dst:
-        for line in src:
+        for line in tqdm(src, desc="Filtering corpus", unit="line"):
             line = line.rstrip("\n")
             total += 1
             cs = frozenset(line)
