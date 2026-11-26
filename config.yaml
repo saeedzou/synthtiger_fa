@@ -1,0 +1,23 @@
+# SynthTIGER config. Run synthtiger from this directory (paths are relative).
+rtl: true                 # true for Arabic-script / Hebrew; false for left-to-right
+padding: [0, 4]          # px of random margin around the text
+min_contrast: 90          # min |foreground - background| gray difference
+effect_prob: 0.3          # chance of each blur/noise/jpeg/contrast/low-res effect
+p_elastic: 0.5            # chance of elastic distortion (requires opencv)
+p_rotate: 0.5         # chance of random rotation (requires opencv)
+p_texture: 0.2      # chance of using a photo/paper texture background
+texture_dir: dtd/images      # folder of .jpg/.png photos or paper/surface textures
+                              # download from https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz
+                              # and extract: tar -xzf dtd-r1.0.1.tar.gz
+
+corpus:
+  paths: [corpus/fa.render.txt]     # <- your lang_id, output of step 4
+  weights: [1]
+  min_length: 2
+  max_length: 100
+
+font:
+  paths: [fonts]                     # directory with .ttf/.otf + .txt from prep_fonts.py
+  weights: [1]
+  size: [32, 64]                     # px; the OCR model usually resizes to a fixed height
+  bold: 0.1                          # probability of a thickened stroke
