@@ -115,6 +115,9 @@ sed 's#corpus/fa.render.txt#corpus/val.txt#'   config.yaml > config_val.yaml
 
 # Full runs (-w = worker processes, -s = seed, -c = number of images)
 synthtiger -o out/train -c 1000000 -w 8 -s 1 template.py OCRLine config_train.yaml
+
+synthtiger -o out/train -c 200 -w 8 -s 1 template.py OCRLine config.yaml
+
 ```
 
 Output:
