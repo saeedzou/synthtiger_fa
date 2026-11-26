@@ -24,6 +24,7 @@ from pathlib import Path
 
 import mwparserfromhell
 import requests
+from tqdm import tqdm
 
 DUMP_URL = "https://dumps.wikimedia.org/{w}/latest/{w}-latest-pages-articles.xml.bz2"
 USER_AGENT = "ocr-corpus-builder/1.0 (personal research; python-requests)"
@@ -225,10 +226,11 @@ def main():
     pool = mp.Pool(a.workers)
 
     def all_lines():
-        for n, lines in enumerate(pool.imap(_work, jobs, chunksize=16), 1):
-            yield from lines
-            if n % 5000 == 0:
-                print(f"  {n} articles", file=sys.stderr)
+        total = a.max_articles if a.max_articles else None
+        with tqdm(total=total, desc="Processing articles", unit="art") as pbar:
+            for n, lines in enumerate(pool.imap(_work, jobs, chunksize=16), 1):
+                yield from lines
+                pbar.update(1)
 
     lines = all_lines()
     if not a.no_script_filter:
