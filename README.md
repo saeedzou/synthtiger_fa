@@ -75,7 +75,7 @@ Unifies Arabic/Persian letter variants (ي→ی, ك→ک), applies ZWNJ spacing 
 converts digits to Persian, and strips diacritics. **Skip this step for other languages.**
 
 ```bash
-python normalize_corpus.py corpus/fa.txt --out corpus/fa.norm.txt     # dry run: use corpus/fa.dryrun.txt
+python normalize_corpus.py corpus/fa.txt --out corpus/fa.norm.txt --keep-diacritics    # dry run: use corpus/fa.dryrun.txt
 ```
 
 Options: `--keep-diacritics`, `--keep-digits`. The output is re-deduplicated and
@@ -115,9 +115,6 @@ sed 's#corpus/fa.render.txt#corpus/val.txt#'   config.yaml > config_val.yaml
 
 # Full runs (-w = worker processes, -s = seed, -c = number of images)
 synthtiger -o out/train -c 1000000 -w 8 -s 1 template.py OCRLine config_train.yaml
-
-synthtiger -o out/train -c 200 -w 8 -s 1 template.py OCRLine config.yaml
-
 ```
 
 Output:

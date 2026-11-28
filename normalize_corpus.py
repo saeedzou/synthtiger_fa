@@ -34,13 +34,13 @@ def main():
     ap.add_argument("corpus")
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-chars", type=int, default=3)
-    ap.add_argument("--max-chars", type=int, default=40)
+    ap.add_argument("--max-chars", type=int, default=100)
     ap.add_argument("--keep-diacritics", action="store_true", help="don't strip harakat (hazm default strips them)")
     ap.add_argument("--keep-digits", action="store_true", help="don't convert Latin/Arabic digits to Persian digits")
     ap.add_argument("--workers", type=int, default=max(1, (mp.cpu_count() or 2) - 1))
     a = ap.parse_args()
 
-    opts = dict(remove_diacritics=not a.keep_diacritics, persian_numbers=not a.keep_digits)
+    opts = dict(remove_diacritics=not a.keep_diacritics, persian_numbers=not a.keep_digits, persian_style=False)
     with open(a.corpus, encoding="utf-8") as fp:
         src = [l.rstrip("\n") for l in tqdm(fp, desc="Reading corpus", unit=" lines") if l.strip()]
 
