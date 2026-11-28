@@ -14,7 +14,7 @@ corpus:
   paths: [corpus/fa.render.txt]     # <- your lang_id, output of step 4
   weights: [1]
   min_length: 2
-  max_length: 40
+  max_length: 100
 
 font:
   paths: [fonts]                     # directory with .ttf/.otf + .txt from prep_fonts.py
