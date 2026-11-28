@@ -6,6 +6,7 @@ Handles right-to-left scripts (Arabic, Persian, Urdu, Hebrew, …).
 ```
 get_corpus.py   Wikipedia dump → clean one-line-per-sample corpus   (step 3)
 normalize_corpus.py  hazm normalization, Persian only               (step 3b)
+filter_charset.py   remove lines with chars outside constants.py    (step 3c)
 prep_fonts.py   font charset files + drop lines no font can render  (step 4)
 template.py     SynthTIGER template (RTL-aware)                      (step 6)
 config.yaml     paths and augmentation settings                      (step 5)
@@ -81,13 +82,30 @@ python normalize_corpus.py corpus/fa.txt --out corpus/fa.norm.txt --keep-diacrit
 Options: `--keep-diacritics`, `--keep-digits`. The output is re-deduplicated and
 re-filtered by length, and a new `corpus/fa.norm.charset.txt` is written (use this one as the dictionary).
 
+## 3c. Filter by allowed character set (NEW)
+
+Remove lines containing characters outside the sets defined in `constants.py`
+(Persian letters, digits, diacritics, extension chars, punctuation + English
+letters/digits/punct + formatting controls). Run after `normalize_corpus.py` and
+before `prep_fonts.py`:
+
+```bash
+python filter_charset.py corpus/fa.norm.txt --out corpus/fa.filtered.txt --report-removed
+```
+
+Options: `--min-chars N`, `--max-chars N` (re-filter by length), `--report-removed`
+(prints characters that caused lines to be dropped with their counts).
+The output is `corpus/fa.filtered.txt` + `corpus/fa.filtered.charset.txt`.
+
+Without step 3b, use `corpus/fa.txt` as the input.
+
 ## 4. Prepare fonts and filter the corpus
 
 ```bash
-python prep_fonts.py fonts/ --corpus corpus/fa.norm.txt --out corpus/fa.render.txt
+python prep_fonts.py fonts/ --corpus corpus/fa.filtered.txt --out corpus/fa.render.txt
 ```
 
-(Without step 3b, use `corpus/fa.txt` as the input.)
+(Without step 3b/3c, use `corpus/fa.txt` as the input.)
 
 This writes `fonts/<name>.txt` (required by SynthTIGER), keeps only lines that at least
 one font can fully render, and prints characters **no font** covers. If characters you
