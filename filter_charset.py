@@ -10,6 +10,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from tqdm import tqdm
+
 # Import character sets from constants
 from constants import (
     PERSIAN_CHARS,
@@ -60,11 +62,15 @@ def main():
     if not corpus_path.exists():
         sys.exit(f"Corpus file not found: {corpus_path}")
 
+    # Count total lines for progress bar
+    with open(corpus_path, encoding="utf-8") as f:
+        total_lines = sum(1 for _ in f)
+
     kept = total = 0
     removed_chars = {}
 
     with open(corpus_path, encoding="utf-8") as src, open(out_path, "w", encoding="utf-8") as dst:
-        for line in src:
+        for line in tqdm(src, total=total_lines, desc="Filtering corpus", unit="line"):
             line = line.rstrip("\n")
             total += 1
 
