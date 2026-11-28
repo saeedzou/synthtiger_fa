@@ -1,0 +1,8 @@
+PERSIAN_CHARS="آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوی"
+PERSIAN_DIGITS="۰۱۲۳۴۵۶۷۸۹"
+PERSIAN_DIACRITICS="ًٌٍَُِّْ"
+PERSIAN_EXTENSION_CHARS="ؤئيإأك"
+PERSIAN_PUNCTUATION="؟«»؛،"
+ENGLISH_CHARS="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+ENGLISH_DIGITS="0123456789"
+ENGLISH_PUNCTUATION="!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
