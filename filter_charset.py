@@ -4,7 +4,15 @@
 This script removes lines containing characters outside the character sets
 defined in constants.py. Run it after normalize_corpus.py and before prep_fonts.py:
 
+    # Keep both Persian and English (default)
     python filter_charset.py corpus/fa.norm.txt --out corpus/fa.filtered.txt
+
+    # Keep only Persian characters
+    python filter_charset.py corpus/fa.norm.txt --out corpus/fa.filtered.txt --mode persian-only
+
+Modes:
+    persian+english  - Keep Persian and English characters (default)
+    persian-only     - Keep only Persian characters
 """
 import argparse
 import sys
@@ -44,6 +52,41 @@ ALLOWED_CHARS = set(
 )
 
 
+def build_allowed_chars(mode: str) -> set:
+    """Build the allowed character set based on mode."""
+    # Common characters for all modes
+    common = {
+        " ",          # space
+        "‌",          # ZWNJ (Zero Width Non-Joiner)
+        "‍",          # ZWJ (Zero Width Joiner)
+        "‎",          # LRM (Left-to-Right Mark)
+        "‏",          # RLM (Right-to-Left Mark)
+        "\t",         # tab
+        "\n",         # newline
+    }
+
+    persian = set(
+        PERSIAN_CHARS +
+        PERSIAN_DIGITS +
+        PERSIAN_DIACRITICS +
+        PERSIAN_EXTENSION_CHARS +
+        PERSIAN_PUNCTUATION
+    )
+
+    english = set(
+        ENGLISH_CHARS +
+        ENGLISH_DIGITS +
+        ENGLISH_PUNCTUATION
+    )
+
+    if mode == "persian-only":
+        return persian | common
+    elif mode == "persian+english":
+        return persian | english | common
+    else:
+        raise ValueError(f"Unknown mode: {mode}. Use 'persian-only' or 'persian+english'")
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -51,6 +94,12 @@ def main():
     )
     ap.add_argument("corpus", help="Input corpus file")
     ap.add_argument("--out", required=True, help="Filtered corpus output file")
+    ap.add_argument(
+        "--mode",
+        choices=["persian-only", "persian+english"],
+        default="persian+english",
+        help="Character set mode: 'persian-only' keeps only Persian chars, 'persian+english' keeps both (default)"
+    )
     ap.add_argument("--min-chars", type=int, default=3, help="Minimum characters per line")
     ap.add_argument("--max-chars", type=int, default=100, help="Maximum characters per line")
     ap.add_argument("--report-removed", action="store_true", help="Print removed characters with counts")
@@ -61,6 +110,9 @@ def main():
 
     if not corpus_path.exists():
         sys.exit(f"Corpus file not found: {corpus_path}")
+
+    # Build allowed chars based on mode
+    ALLOWED_CHARS = build_allowed_chars(a.mode)
 
     # Count total lines for progress bar
     with open(corpus_path, encoding="utf-8") as f:

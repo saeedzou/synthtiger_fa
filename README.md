@@ -76,7 +76,7 @@ Unifies Arabic/Persian letter variants (ي→ی, ك→ک), applies ZWNJ spacing 
 converts digits to Persian, and strips diacritics. **Skip this step for other languages.**
 
 ```bash
-python normalize_corpus.py corpus/fa.txt --out corpus/fa.norm.txt --keep-diacritics    # dry run: use corpus/fa.dryrun.txt
+python normalize_corpus.py corpus/fa.txt --out corpus/fa.norm.txt --keep-diacritics --keep-digits    # dry run: use corpus/fa.dryrun.txt
 ```
 
 Options: `--keep-diacritics`, `--keep-digits`. The output is re-deduplicated and
