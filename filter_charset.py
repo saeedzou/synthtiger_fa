@@ -68,6 +68,7 @@ def main():
 
     kept = total = 0
     removed_chars = {}
+    chars = set()
 
     with open(corpus_path, encoding="utf-8") as src, open(out_path, "w", encoding="utf-8") as dst:
         for line in tqdm(src, total=total_lines, desc="Filtering corpus", unit="line"):
@@ -89,8 +90,14 @@ def main():
 
             dst.write(line + "\n")
             kept += 1
+            chars.update(line)
 
     print(f"kept {kept}/{total} lines -> {out_path}")
+
+    # Write charset file next to output
+    charset_path = out_path.with_suffix(".charset.txt")
+    charset_path.write_text("".join(sorted(chars)) + "\n", encoding="utf-8")
+    print(f"{len(chars)} distinct chars -> {charset_path}")
 
     if a.report_removed and removed_chars:
         print("\nCharacters removed (and their line counts):")
